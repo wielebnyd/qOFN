@@ -1,9 +1,8 @@
 # qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](https://github.com/wielebnyd/qOFN/blob/main/LICENSE)
 [![Status](https://img.shields.io/badge/Status-Formal%20Theory-yellow)]()
-[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-blue)]()
+[![DOI](https://zenodo.org/badge/github/1495342743.svg)](https://doi.org/10.5281/zenodo.25165169)
 
 ---
 
@@ -15,7 +14,7 @@
 
 ## 📖 Formal Theory
 
-This repository contains the **formal mathematical foundations** of **stepwise Ordered Fuzzy Numbers (qOFN)** — a discretization of Witold Kosiński's continuous Ordered Fuzzy Numbers (OFN) that preserves the full algebraic structure on a finite grid of membership levels.
+This repository contains the **formal mathematical foundations of stepwise Ordered Fuzzy Numbers (qOFN)**. The qOFN approach builds on the *Step Ordered Fuzzy Numbers* (SOFN) of Witold Kosiński and co-authors [2]: it uses the same number space and the same operations, and complements them with a sampling operator $\Pi_K$ linking it to continuous OFN, discretization error bounds, and the groundwork for quantum computing applications. The algebraic operations are exact on a finite grid of membership levels.
 
 Full theory in:  
 📄 [`theory.md`](theory.md) | [🇵🇱 Wersja polska](../pl/theory.md)
@@ -27,20 +26,20 @@ Full theory in:
 | # | Theorem | Key Result |
 |---|---------|------------|
 | **1** | **Ring Homomorphism** | $\Pi_K \colon \mathcal{O} \to \mathbb{F}_K$ is an exact homomorphism of commutative rings with unity |
-| **2** | **No Uncertainty Swelling** | $(\mathbb{F}_K, \oplus)$ is an abelian group; $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
-| **3** | **Orientation Preservation** | $\boldsymbol{\Delta}_A = \mathbf{g}_A - \mathbf{f}_A$ preserves sign; defuzzification converges as $K \to \infty$ |
+| **2** | **Abelian Group and Width of a Difference** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$; the width of a difference never exceeds the interval width |
+| **3** | **Orientation and Defuzzification** | Sampling preserves the sign of $\boldsymbol{\Delta}_A$; defuzzification converges when the weights are cell lengths of a partition whose mesh tends to 0 |
 
 ---
 
 ## 🎯 Why qOFN?
 
-| Aspect | vOFN ($K=2$) | qOFN ($K \ge 3$) |
+| Aspect | $K=2$ (vOFN) | qOFN, $K \ge 3$ |
 |--------|--------------|------------------|
-| **Levels** | Only boundaries $\alpha_0, \alpha_1$ | Full grid $\alpha_0, \dots, \alpha_{K-1}$ |
-| **Slopes** | Linearized (trapezoid) | Nonlinear preserved |
-| **Ring Structure** | Partial | Exact homomorphism |
-| **Uncertainty Swelling** | Possible | Eliminated (Thm 2) |
-| **Orientation** | Boundary only | All intermediate $\alpha$ |
+| **Algebra on the grid** | Exact homomorphism (Thm 1) | Exact homomorphism (Thm 1) |
+| **$A \ominus A = 0$** | Yes (Thm 2) | Yes (Thm 2) |
+| **Slopes** | Linear (trapezoid) | Piecewise linear, approximating curvature |
+| **Reconstruction error** | Fixed, zero for linear slopes | Tends to 0 as the grid is refined (Prop. 4) |
+| **Defuzzification** | Two-point quadrature | Converges with an error bound (Thm 3) |
 
 ---
 
@@ -48,8 +47,8 @@ Full theory in:
 
 - **Quantum oracles** (qOFN-GAS, knapsack, portfolio optimization)
 - **Fuzzy control systems** with exact algebraic structure
-- **Decision making** under nonlinear risk with trend dynamics
-- **Reversible computing** — no uncertainty swelling enables lossless uncomputation
+- **Decision making** with nonlinear risk profiles
+- **Reversible computing** — in exact arithmetic, subtracting a term restores the previous value (Thm 2)
 
 ---
 
@@ -59,6 +58,7 @@ Full theory in:
 |----------|------|
 | 🇬🇧 **English** | [theory.md](theory.md) |
 | 🇵🇱 **Polski** | [../pl/theory.md](../pl/theory.md) |
+| **Coq proofs** | [proofs/qOFN_check.v](../../proofs/qOFN_check.v) |
 
 ---
 
@@ -85,10 +85,11 @@ $$\Pi_K(A) = \big((f_A(\alpha_k))_{k=0}^{K-1}, (g_A(\alpha_k))_{k=0}^{K-1}\big)$
 | Property | Formula |
 |----------|---------|
 | **Exact homomorphism** | $\Pi_K(A \star B) = \Pi_K(A) \star_{\mathbb{F}_K} \Pi_K(B)$ |
-| **No swelling** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
+| **Self-subtraction** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
+| **Width of a difference** | $\mathrm{span}_k(A \ominus B) = \lvert\Delta_{A,k} - \Delta_{B,k}\rvert$ |
 | **Abelian group** | $(\mathbb{F}_K, \oplus)$ with inverse $\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)$ |
-| **Orientation preserved** | $\Delta_{A,k} = g_{A,k} - f_{A,k}$ keeps sign of $g_A(\alpha) - f_A(\alpha)$ |
-| **Defuzzification converges** | $\lim_{K \to \infty} \Phi_K(\Pi_K(A)) = \Phi(A)$ |
+| **Orientation preserved** | $f_A \le g_A$ on $[0,1]$ gives $\Delta_{A,k} = g_{A,k} - f_{A,k} \ge 0$ |
+| **Defuzzification error** | $\lvert\Phi_K(\Pi_K(A)) - \Phi(A)\rvert \le \omega_h(\delta_K)$ |
 
 ---
 
@@ -110,6 +111,7 @@ Bydgoszcz University of Science and Technology
 
 ## 📖 References
 
-1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Ordered Fuzzy Numbers*. Bulletin of the Polish Academy of Sciences.
-2. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — vOFN ($K=2$ linear baseline).
-3. **Ewald, D.** (2026). *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*. GitHub. https://github.com/wielebnyd/qOFN-GAS
+1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2003). *Ordered fuzzy numbers*. Bulletin of the Polish Academy of Sciences, Ser. Sci. Math., 51(3), 327–338.
+2. **Kosiński, W.K., Kosiński, W., Kościeński, K.** (2013). *Ordered Fuzzy Numbers Approach to an Investment Project Evaluation*. Management and Production Engineering Review, 4(2), 50–62. [PDF](https://journals.pan.pl/Content/89368/PDF/5-kosinski.pdf) — SOFN definition.
+3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — vOFN ($K=2$ linear baseline).
+4. **Ewald, D.** (2026). *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*. GitHub. https://github.com/wielebnyd/qOFN-GAS

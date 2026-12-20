@@ -1,9 +1,8 @@
 # qOFN: Schodkowe Skierowane Liczby Rozmyte — Teoria Formalna
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![Licencja](https://img.shields.io/badge/Licencja-MIT-green)](https://github.com/wielebnyd/qOFN/blob/main/LICENSE)
 [![Status](https://img.shields.io/badge/Status-Teoria%20Formalna-yellow)]()
-[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-blue)]()
+[![DOI](https://zenodo.org/badge/github/1495342743.svg)](https://doi.org/10.5281/zenodo.25165169)
 
 ---
 
@@ -15,7 +14,7 @@
 
 ## 📖 Teoria Formalna
 
-To repozytorium zawiera **formalne fundamenty matematyczne** **schodkowych skierowanych liczb rozmytych (qOFN)** — dyskretyzacji ciągłych Skierowanych Liczb Rozmytych (OFN) Witolda Kosińskiego, która zachowuje pełną strukturę algebraiczną na skończonej siatce poziomów przynależności.
+To repozytorium zawiera **formalne fundamenty matematyczne schodkowych skierowanych liczb rozmytych (qOFN)**. Podejście qOFN rozwija koncepcję *Step Ordered Fuzzy Numbers* (SOFN) Witolda Kosińskiego i współautorów [2]: korzysta z tej samej przestrzeni liczb i tych samych działań, a uzupełnia je o operator próbkowania $\Pi_K$ wiążący ją z ciągłymi OFN, oszacowania błędu dyskretyzacji oraz podstawy do zastosowań w obliczeniach kwantowych. Działania algebraiczne są dokładne na skończonej siatce poziomów przynależności.
 
 Pełna teoria w pliku:  
 📄 [`theory.md`](theory.md) | [🇬🇧 English version](../en/theory.md)
@@ -27,20 +26,20 @@ Pełna teoria w pliku:
 | # | Twierdzenie | Kluczowy Wynik |
 |---|-------------|----------------|
 | **1** | **Homomorfizm pierścieni** | $\Pi_K \colon \mathcal{O} \to \mathbb{F}_K$ jest dokładnym homomorfizmem pierścieni przemiennych z jedynką |
-| **2** | **Brak puchnięcia niepewności** | $(\mathbb{F}_K, \oplus)$ jest grupą abelową; $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
-| **3** | **Zachowanie skierowania** | $\boldsymbol{\Delta}_A = \mathbf{g}_A - \mathbf{f}_A$ zachowuje znak; defuzzyfikacja zbiega przy $K \to \infty$ |
+| **2** | **Grupa abelowa i szerokość różnicy** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$; szerokość różnicy nie przekracza przedziałowej |
+| **3** | **Skierowanie i defuzzyfikacja** | Próbkowanie zachowuje znak $\boldsymbol{\Delta}_A$; defuzzyfikacja zbiega, gdy wagi są długościami komórek podziału o średnicy dążącej do 0 |
 
 ---
 
 ## 🎯 Dlaczego qOFN?
 
-| Aspekt | vOFN ($K=2$) | qOFN ($K \ge 3$) |
+| Aspekt | $K=2$ (vOFN) | qOFN, $K \ge 3$ |
 |--------|--------------|------------------|
-| **Poziomy** | Tylko krańce $\alpha_0, \alpha_1$ | Pełna siatka $\alpha_0, \dots, \alpha_{K-1}$ |
-| **Zbocza** | Linearyzowane (trapez) | Nieliniowe zachowane |
-| **Struktura pierścienia** | Częściowa | Dokładny homomorfizm |
-| **Puchnięcie niepewności** | Możliwe | Eliminowane (Tw. 2) |
-| **Skierowanie** | Tylko krańce | Wszystkie pośrednie $\alpha$ |
+| **Algebra na siatce** | Dokładny homomorfizm (Tw. 1) | Dokładny homomorfizm (Tw. 1) |
+| **$A \ominus A = 0$** | Tak (Tw. 2) | Tak (Tw. 2) |
+| **Zbocza** | Liniowe (trapez) | Odcinkami liniowe, przybliżają krzywiznę |
+| **Błąd odtworzenia** | Stały, zerowy dla zboczy liniowych | Dąży do 0 przy zagęszczaniu siatki (Stw. 4) |
+| **Defuzzyfikacja** | Kwadratura dwupunktowa | Zbieżna, z oszacowaniem błędu (Tw. 3) |
 
 ---
 
@@ -48,8 +47,8 @@ Pełna teoria w pliku:
 
 - **Wyrocznie kwantowe** (qOFN-GAS, problem plecakowy, optymalizacja portfela)
 - **Systemy sterowania rozmytego** z dokładną strukturą algebraiczną
-- **Wspomaganie decyzji** pod nieliniowym ryzykiem z dynamiką trendu
-- **Obliczenia odwracalne** — brak puchnięcia niepewności pozwala na bezstratne uncomputation
+- **Wspomaganie decyzji** przy nieliniowych profilach ryzyka
+- **Obliczenia odwracalne** — w dokładnej arytmetyce odjęcie składnika przywraca poprzednią wartość (Tw. 2)
 
 ---
 
@@ -59,6 +58,7 @@ Pełna teoria w pliku:
 |-------|------|
 | 🇬🇧 **English** | [../en/theory.md](../en/theory.md) |
 | 🇵🇱 **Polski** | [theory.md](theory.md) |
+| **Dowody w Coq** | [proofs/qOFN_check.v](../../proofs/qOFN_check.v) |
 
 ---
 
@@ -85,10 +85,11 @@ $$\Pi_K(A) = \big((f_A(\alpha_k))_{k=0}^{K-1}, (g_A(\alpha_k))_{k=0}^{K-1}\big)$
 | Właściwość | Wzór |
 |------------|------|
 | **Dokładny homomorfizm** | $\Pi_K(A \star B) = \Pi_K(A) \star_{\mathbb{F}_K} \Pi_K(B)$ |
-| **Brak puchnięcia** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
+| **Samoodejmowanie** | $A^{(K)} \ominus A^{(K)} = \mathbf{0}_K$ |
+| **Szerokość różnicy** | $\mathrm{span}_k(A \ominus B) = \lvert\Delta_{A,k} - \Delta_{B,k}\rvert$ |
 | **Grupa abelowa** | $(\mathbb{F}_K, \oplus)$ z odwrotnością $\ominus A^{(K)} = (-\mathbf{f}_A, -\mathbf{g}_A)$ |
-| **Skierowanie zachowane** | $\Delta_{A,k} = g_{A,k} - f_{A,k}$ zachowuje znak $g_A(\alpha) - f_A(\alpha)$ |
-| **Defuzzyfikacja zbiega** | $\lim_{K \to \infty} \Phi_K(\Pi_K(A)) = \Phi(A)$ |
+| **Skierowanie zachowane** | $f_A \le g_A$ na $[0,1]$ daje $\Delta_{A,k} = g_{A,k} - f_{A,k} \ge 0$ |
+| **Błąd defuzzyfikacji** | $\lvert\Phi_K(\Pi_K(A)) - \Phi(A)\rvert \le \omega_h(\delta_K)$ |
 
 ---
 
@@ -103,13 +104,14 @@ Licencja MIT — szczegóły w pliku [LICENSE](../../LICENSE).
 **Dr inż. Dawid Ewald** (PhD Eng.)  
 prof. PBS — Wydział Telekomunikacji, Informatyki i Elektrotechniki  
 Zakład Systemów Inteligentnych  
-Politechnika Bydgoska
+Politechnika Bydgoska  
 [wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)
 
 ---
 
 ## 📖 Bibliografia
 
-1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2002–2003). *Skierowane Liczby Rozmyte (OFN)*. Bulletin of the Polish Academy of Sciences.
-2. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — vOFN ($K=2$ liniowy baseline).
-3. **Ewald, D.** (2026). *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*. GitHub. https://github.com/wielebnyd/qOFN-GAS
+1. **Kosiński, W., Prokopowicz, P., Ślęzak, D.** (2003). *Ordered fuzzy numbers*. Bulletin of the Polish Academy of Sciences, Ser. Sci. Math., 51(3), 327–338.
+2. **Kosiński, W.K., Kosiński, W., Kościeński, K.** (2013). *Ordered Fuzzy Numbers Approach to an Investment Project Evaluation*. Management and Production Engineering Review, 4(2), 50–62. [PDF](https://journals.pan.pl/Content/89368/PDF/5-kosinski.pdf) — definicja SOFN.
+3. **Zarzycki, H., Żak, A., Czerniak, J.M.** (2025). *A Novel Approach to the Vectorial Redefinition of Ordered Fuzzy Numbers for Improved Arithmetic and Directional Representation*. **Applied Sciences, 15(13), 7427**. [DOI:10.3390/app15137427](https://doi.org/10.3390/app15137427) — vOFN ($K=2$ liniowy baseline).
+4. **Ewald, D.** (2026). *qOFN-GAS: Quantum Grover Adaptive Search with Stepwise Ordered Fuzzy Numbers*. GitHub. https://github.com/wielebnyd/qOFN-GAS
