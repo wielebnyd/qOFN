@@ -103,7 +103,7 @@ Licencja MIT — szczegóły w pliku [LICENSE](../../LICENSE).
 **Dr inż. Dawid Ewald** (PhD Eng.)  
 prof. PBS — Wydział Telekomunikacji, Informatyki i Elektrotechniki  
 Zakład Systemów Inteligentnych  
-Bydgoska Szkoła Naukowa  
+Politechnika Bydgoska
 [wtiie.pbs.edu.pl](https://wtiie.pbs.edu.pl)
 
 ---
