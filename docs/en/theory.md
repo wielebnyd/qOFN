@@ -6,8 +6,9 @@ This document defines the space of **stepwise Ordered Fuzzy Numbers (qOFN)** and
 2. **Theorem 2**: $`(\mathbb{F}_K, \oplus)`$ is an abelian group, and the width of a difference never exceeds the interval-arithmetic width;
 3. **Theorem 3**: sampling preserves orientation, and discrete defuzzification converges with an explicit error bound;
 4. **Proposition 4**: the shape reconstruction error decreases as the grid is refined.
+5. **Theorem 5**: a constraint checked on the grid bounds the excess in every common scenario.
 
-Theorems 1 and 2, the bounds in Theorem 3 and Proposition 4, and the counterexamples in the remarks were machine-checked in Coq: [`proofs/qOFN_check.v`](../../proofs/qOFN_check.v).
+The following were machine-checked in Rocq (formerly Coq): compatibility of the operations in Theorem 1 and Lemma 1, Theorem 2, the bounds of Theorem 3 and Proposition 4, Theorem 5, and the counterexamples from the remarks. Proved in the text only: surjectivity and the form of the kernel in Theorem 1, the case of negative orientation, and the passage to the limit $`\delta_K \to 0`$ in Theorem 3. Proof file: [`proofs/qOFN_check.v`](../../proofs/qOFN_check.v).
 
 ---
 
@@ -215,16 +216,55 @@ For $`f \in C^2`$ the classical bound gives an error of at most $`\frac{1}{8} \m
 
 ---
 
-## 6. Summary and Implications for Applications
+## 6. Common risk factor: the grid guarantee
+
+In a selection problem with uncertain weights $`A_i = (f_i, g_i)`$, let all weights depend on one scenario $`(\gamma, \alpha)`$: a branch $`\gamma \in \{f, g\}`$ and a level $`\alpha \in [\alpha_0, 1]`$. For $`x_i \ge 0`$ (e.g. $`x_i \in \{0,1\}`$) the total weight is
+
+```math
+W_\gamma(\mathbf{x}, \alpha) = \sum_i x_i\, \gamma_i(\alpha)
+```
+
+By Theorem 1 its values on the grid are exactly the coordinates of the stepwise sum $`\bigoplus_i x_i \odot \Pi_K(A_i)`$.
+
+> **Theorem 5 (Grid guarantee).**
+> Let $`W_\gamma(\mathbf{x}, \alpha_k) \le W_{\max}`$ for every $`k`$ and both branches, and let $`\eta_K = \max_k(\alpha_{k+1} - \alpha_k)`$.
+>
+> 1. If $`f_i`$ and $`g_i`$ are Lipschitz with constant $`L_i`$, then for every $`\alpha \in [\alpha_0, 1]`$
+>
+> ```math
+> W_\gamma(\mathbf{x}, \alpha) \le W_{\max} + \frac{\eta_K}{2} \sum_i x_i L_i
+> ```
+>
+> 2. If $`f_i`$ and $`g_i`$ are linear between neighbouring levels, then $`W_\gamma(\mathbf{x}, \alpha) \le W_{\max}`$ for every $`\alpha \in [\alpha_0, 1]`$.
+
+**Proof.** 1. The function $`W_\gamma(\mathbf{x}, \cdot)`$ has Lipschitz constant $`\sum_i x_i L_i`$, and the nearest grid level is at most $`\eta_K/2`$ away. 2. A sum of linear functions is linear, and a linear function on an interval does not exceed the larger of its end values. $`\blacksquare`$
+
+**Remarks.**
+
+- **Grid density needed.** An excess of at most $`\varepsilon`$ is guaranteed by $`\eta_K \le 2\varepsilon / \sum_i x_i L_i`$.
+- **The constant $`\tfrac12`$ cannot be reduced.** A tent function that vanishes at two neighbouring levels reaches exactly $`L\eta_K/2`$ between them.
+- **The common factor matters.** The profiles $`\alpha`$ and $`1-\alpha`$ always sum to 1, but if every item has its own level the sum can reach 2.
+- The proof is elementary. The point of the theorem is that a condition checked by the oracle only on the grid bounds the excess in every scenario. qOFN-GAS [7] describes the application.
+
+---
+
+## 7. Summary and Implications for Applications
 
 - **What Theorems 1 and 2 give.** The exact homomorphism and the identity $`A \ominus A = 0`$ hold for every $`K \ge 2`$, and therefore also for the trapezoidal representation $`K = 2`$, corresponding to vOFN [6].
 - **What $`K \ge 3`$ gives.** Additional levels describe the curvature of the branches more accurately (Proposition 4) and allow more accurate defuzzification (Theorem 3). If the branches are linear, $`K = 2`$ with $`\alpha_0 = 0`$ describes them without loss.
-- **Threshold functions** are computed exactly at the grid levels (Lemma 1). For any fixed grid, a threshold violation between levels may go undetected.
+- **Threshold functions** are computed exactly at the grid levels (Lemma 1). For any fixed grid, a threshold violation between levels may go undetected, but under a common factor Theorem 5 bounds its size.
 - **Quantum applications.** In qOFN-GAS [7], recycling makes the width of the work register, $`O(\log_2(n W_{\max}))`$, independent of $`K`$. The cost register, and with it the total qubit count $`O(n + \log_2(K \cdot n W_{\max}))`$, grows logarithmically with $`K`$. The assumptions and proof are in the qOFN-GAS documentation.
 
 ---
 
-## 7. Changes since Version 1.0.0
+## 8. Changes
+
+### After version 2.0.0
+
+- **Added** Theorem 5 (grid guarantee) with its verification in Rocq.
+- **Clarified** the scope of machine verification.
+
+### Version 2.0.0 relative to 1.0.0
 
 - **Corrected** defuzzification convergence: the earlier assumptions on the weights $`\gamma_k`$ were not sufficient (counterexample in Section 4). An error bound was added.
 - **Clarified** orientation preservation: added a definition of proper convex numbers and the condition $`\alpha_0 = 0`$.

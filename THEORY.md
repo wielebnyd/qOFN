@@ -6,8 +6,9 @@ Dokument definiuje przestrzeń **schodkowych skierowanych liczb rozmytych (qOFN)
 2. **Twierdzenia 2**: $`(\mathbb{F}_K, \oplus)`$ jest grupą abelową, a szerokość różnicy nigdy nie przekracza szerokości przedziałowej;
 3. **Twierdzenia 3**: próbkowanie zachowuje orientację, a dyskretna defuzzyfikacja jest zbieżna, z jawnym oszacowaniem błędu;
 4. **Stwierdzenia 4**: błąd odtworzenia kształtu maleje wraz z zagęszczaniem siatki.
+5. **Twierdzenia 5**: ograniczenie sprawdzone na siatce ogranicza przekroczenie w każdym wspólnym scenariuszu.
 
-Twierdzenia 1 i 2, oszacowania z Twierdzenia 3 i Stwierdzenia 4 oraz kontrprzykłady z uwag sprawdzono maszynowo w systemie Coq: [`proofs/qOFN_check.v`](proofs/qOFN_check.v).
+W systemie Rocq (dawniej Coq) sprawdzono maszynowo: zgodność działań z Twierdzenia 1 i Lemat 1, Twierdzenie 2, oszacowania z Twierdzenia 3 i Stwierdzenia 4, Twierdzenie 5 oraz kontrprzykłady z uwag. Tylko w tekście udowodniono: odwzorowanie „na" i postać jądra w Twierdzeniu 1, przypadek orientacji ujemnej oraz samo przejście do granicy $`\delta_K \to 0`$ w Twierdzeniu 3. Plik z dowodami: [`proofs/qOFN_check.v`](proofs/qOFN_check.v).
 
 ---
 
@@ -215,16 +216,55 @@ Dla $`f \in C^2`$ klasyczne oszacowanie daje błąd nie większy niż $`\frac{1}
 
 ---
 
-## 6. Podsumowanie i wnioski dla zastosowań
+## 6. Wspólny czynnik ryzyka: gwarancja siatki
+
+W zadaniu wyboru przedmiotów o niepewnych wagach $`A_i = (f_i, g_i)`$ niech wszystkie wagi zależą od jednego scenariusza $`(\gamma, \alpha)`$: gałęzi $`\gamma \in \{f, g\}`$ i poziomu $`\alpha \in [\alpha_0, 1]`$. Dla $`x_i \ge 0`$ (np. $`x_i \in \{0,1\}`$) łączna waga wynosi
+
+```math
+W_\gamma(\mathbf{x}, \alpha) = \sum_i x_i\, \gamma_i(\alpha)
+```
+
+Z Twierdzenia 1 jej wartości na siatce są dokładnie współrzędnymi sumy schodkowej $`\bigoplus_i x_i \odot \Pi_K(A_i)`$.
+
+> **Twierdzenie 5 (Gwarancja siatki).**
+> Niech $`W_\gamma(\mathbf{x}, \alpha_k) \le W_{\max}`$ dla każdego $`k`$ i obu gałęzi, a $`\eta_K = \max_k(\alpha_{k+1} - \alpha_k)`$.
+>
+> 1. Jeżeli $`f_i`$ i $`g_i`$ spełniają warunek Lipschitza ze stałą $`L_i`$, to dla każdego $`\alpha \in [\alpha_0, 1]`$
+>
+> ```math
+> W_\gamma(\mathbf{x}, \alpha) \le W_{\max} + \frac{\eta_K}{2} \sum_i x_i L_i
+> ```
+>
+> 2. Jeżeli $`f_i`$ i $`g_i`$ są liniowe między sąsiednimi poziomami, to $`W_\gamma(\mathbf{x}, \alpha) \le W_{\max}`$ dla każdego $`\alpha \in [\alpha_0, 1]`$.
+
+**Dowód.** 1. Funkcja $`W_\gamma(\mathbf{x}, \cdot)`$ ma stałą Lipschitza $`\sum_i x_i L_i`$, a najbliższy poziom siatki leży w odległości najwyżej $`\eta_K/2`$. 2. Suma funkcji liniowych jest liniowa, a funkcja liniowa na przedziale nie przekracza większej z wartości na jego końcach. $`\blacksquare`$
+
+**Uwagi.**
+
+- **Potrzebna gęstość siatki.** Przekroczenie nie większe niż $`\varepsilon`$ gwarantuje $`\eta_K \le 2\varepsilon / \sum_i x_i L_i`$.
+- **Stałej $`\tfrac12`$ nie można zmniejszyć.** Funkcja „daszek" zerująca się w dwóch sąsiednich poziomach osiąga między nimi dokładnie $`L\eta_K/2`$.
+- **Wspólny czynnik jest istotny.** Profile $`\alpha`$ i $`1-\alpha`$ sumują się zawsze do 1, ale gdy każdy przedmiot ma własny poziom, suma może wynieść 2.
+- Dowód jest elementarny. Znaczenie twierdzenia polega na tym, że warunek sprawdzany w wyroczni tylko na siatce ogranicza przekroczenie w każdym scenariuszu. Zastosowanie opisuje qOFN-GAS [7].
+
+---
+
+## 7. Podsumowanie i wnioski dla zastosowań
 
 - **Co dają Twierdzenia 1 i 2.** Dokładny homomorfizm i równość $`A \ominus A = 0`$ zachodzą dla każdego $`K \ge 2`$, a więc także dla reprezentacji trapezowej $`K = 2`$, odpowiadającej vOFN [6].
 - **Co daje $`K \ge 3`$.** Dodatkowe poziomy pozwalają dokładniej opisać krzywiznę gałęzi (Stwierdzenie 4) i dokładniej defuzzyfikować (Twierdzenie 3). Jeżeli gałęzie są liniowe, $`K = 2`$ z $`\alpha_0 = 0`$ opisuje je bez straty.
-- **Funkcje progowe** liczone są na poziomach siatki dokładnie (Lemat 1). Przekroczenie progu między poziomami może pozostać niewykryte dla każdej ustalonej siatki.
+- **Funkcje progowe** liczone są na poziomach siatki dokładnie (Lemat 1). Przekroczenie progu między poziomami może pozostać niewykryte dla każdej ustalonej siatki, ale przy wspólnym czynniku jego wielkość ogranicza Twierdzenie 5.
 - **Zastosowania kwantowe.** W qOFN-GAS [7] dzięki recyklingowi szerokość rejestru roboczego $`O(\log_2(n W_{\max}))`$ nie zależy od $`K`$. Rejestr kosztu, a z nim całkowita liczba kubitów $`O(n + \log_2(K \cdot n W_{\max}))`$, rośnie logarytmicznie z $`K`$. Założenia i dowód znajdują się w dokumentacji qOFN-GAS.
 
 ---
 
-## 7. Zmiany względem wersji 1.0.0
+## 8. Zmiany
+
+### Po wersji 2.0.0
+
+- **Dodano** Twierdzenie 5 (gwarancja siatki) wraz z weryfikacją w Rocq.
+- **Doprecyzowano** zakres weryfikacji maszynowej.
+
+### Wersja 2.0.0 względem 1.0.0
 
 - **Poprawiono** zbieżność defuzzyfikacji: wcześniejsze założenia o wagach $`\gamma_k`$ nie wystarczały (kontrprzykład w sekcji 4). Dodano oszacowanie błędu.
 - **Doprecyzowano** zachowanie orientacji: dodano definicję liczby właściwej wypukłej i warunek $`\alpha_0 = 0`$.
