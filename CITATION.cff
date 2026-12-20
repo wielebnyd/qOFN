@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory"
+version: "2.0.0"
+doi: "10.5281/zenodo.25454598"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25454598"
+    description: "Version 2.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25165169"
+    description: "All versions"
+date-released: "2026-12-20"
+url: "https://github.com/wielebnyd/qOFN"
+repository-code: "https://github.com/wielebnyd/qOFN"
+license: "MIT"
+authors:
+  - family-names: "Ewald"
+    given-names: "Dawid"
+    orcid: "https://orcid.org/0000-0002-0608-0801"
+    affiliation: "Bydgoszcz University of Science and Technology"
+abstract: >-
+  Formal theory of stepwise Ordered Fuzzy Numbers (qOFN), which share the number space and
+  operations of the Step Ordered Fuzzy Numbers of Kosinski and co-authors. It relates them to
+  continuous Ordered Fuzzy Numbers by a sampling operator and gives discretization error bounds.
+  Most results are machine-checked in Rocq (Coq).
+keywords:
+  - "ordered fuzzy numbers"
+  - "step ordered fuzzy numbers"
+  - "fuzzy arithmetic"
+  - "defuzzification"
+  - "Rocq"
+  - "Coq"

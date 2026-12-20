@@ -28,6 +28,7 @@ Pełna teoria matematyczna znajduje się w pliku:
 | **1** | **Ring Homomorphism / Homomorfizm pierścieni** | $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ is an exact homomorphism of commutative rings with unity |
 | **2** | **Abelian Group and Width of a Difference / Grupa abelowa i szerokość różnicy** | $`A^{(K)} \ominus A^{(K)} = \mathbf{0}_K`$; the width of a difference never exceeds the interval width |
 | **3** | **Orientation and Defuzzification / Skierowanie i defuzzyfikacja** | Sampling preserves the sign of $`\boldsymbol{\Delta}_A`$; defuzzification converges when the weights are cell lengths of a partition whose mesh tends to 0 |
+| **5** | **Grid Guarantee / Gwarancja siatki** | With a common risk factor, a constraint checked on the grid is exceeded elsewhere by at most $`\tfrac{\eta_K}{2}\sum_i x_i L_i`$, and never for profiles linear between levels |
 
 ---
 
@@ -66,7 +67,39 @@ Pełna teoria matematyczna znajduje się w pliku:
 | **Formal Theory / Teoria Formalna** | [THEORY.md](THEORY.md) |
 | **English Theory** | [docs/en/theory.md](docs/en/theory.md) |
 | **Polska Teoria** | [docs/pl/theory.md](docs/pl/theory.md) |
-| **Coq Proofs / Dowody w Coq** | [proofs/qOFN_check.v](proofs/qOFN_check.v) |
+| **Rocq (Coq) Proofs / Dowody w Rocq (Coq)** | [proofs/qOFN_check.v](proofs/qOFN_check.v) |
+
+---
+
+## ✅ Checking the proofs
+
+The proofs need Rocq/Coq and the Coquelicot library. They were checked with Coq 8.18.
+
+```bash
+opam repo add coq-released https://coq.inria.fr/opam/released
+opam install coq.8.18.0 coq-coquelicot
+# Ubuntu 24.04: sudo apt install coq libcoq-coquelicot
+
+coqc proofs/qOFN_check.v
+```
+
+No errors means that every proof was accepted. The file contains no `Admitted` and adds no axioms of its own; the listing at the end shows the standard axioms of the real numbers and function extensionality. What was proved only in the text is stated at the beginning of the theory document.
+
+---
+
+## ✅ Sprawdzanie dowodów
+
+Dowody wymagają systemu Rocq/Coq i biblioteki Coquelicot. Sprawdzono je w wersji Coq 8.18.
+
+```bash
+opam repo add coq-released https://coq.inria.fr/opam/released
+opam install coq.8.18.0 coq-coquelicot
+# Ubuntu 24.04: sudo apt install coq libcoq-coquelicot
+
+coqc proofs/qOFN_check.v
+```
+
+Brak błędów oznacza, że każdy dowód został przyjęty. Plik nie zawiera `Admitted` ani własnych aksjomatów; lista na końcu pokazuje standardowe aksjomaty liczb rzeczywistych i ekstensjonalności funkcji. To, co udowodniono tylko w tekście, podano na początku dokumentu z teorią.
 
 ---
 

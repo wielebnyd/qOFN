@@ -28,6 +28,7 @@ Pełna teoria w pliku:
 | **1** | **Homomorfizm pierścieni** | $`\Pi_K \colon \mathcal{O} \to \mathbb{F}_K`$ jest dokładnym homomorfizmem pierścieni przemiennych z jedynką |
 | **2** | **Grupa abelowa i szerokość różnicy** | $`A^{(K)} \ominus A^{(K)} = \mathbf{0}_K`$; szerokość różnicy nie przekracza przedziałowej |
 | **3** | **Skierowanie i defuzzyfikacja** | Próbkowanie zachowuje znak $`\boldsymbol{\Delta}_A`$; defuzzyfikacja zbiega, gdy wagi są długościami komórek podziału o średnicy dążącej do 0 |
+| **5** | **Gwarancja siatki** | Przy wspólnym czynniku ryzyka ograniczenie sprawdzone na siatce jest poza nią przekroczone najwyżej o $`\tfrac{\eta_K}{2}\sum_i x_i L_i`$, a dla profili liniowych między poziomami nigdy |
 
 ---
 
@@ -58,7 +59,23 @@ Pełna teoria w pliku:
 |-------|------|
 | 🇬🇧 **English** | [../en/theory.md](../en/theory.md) |
 | 🇵🇱 **Polski** | [theory.md](theory.md) |
-| **Dowody w Coq** | [proofs/qOFN_check.v](../../proofs/qOFN_check.v) |
+| **Dowody w Rocq (Coq)** | [proofs/qOFN_check.v](../../proofs/qOFN_check.v) |
+
+---
+
+## ✅ Sprawdzanie dowodów
+
+Dowody wymagają systemu Rocq/Coq i biblioteki Coquelicot. Sprawdzono je w wersji Coq 8.18.
+
+```bash
+opam repo add coq-released https://coq.inria.fr/opam/released
+opam install coq.8.18.0 coq-coquelicot
+# Ubuntu 24.04: sudo apt install coq libcoq-coquelicot
+
+coqc proofs/qOFN_check.v
+```
+
+Brak błędów oznacza, że każdy dowód został przyjęty. Plik nie zawiera `Admitted` ani własnych aksjomatów; lista na końcu pokazuje standardowe aksjomaty liczb rzeczywistych i ekstensjonalności funkcji. To, co udowodniono tylko w tekście, podano na początku dokumentu z teorią.
 
 ---
 
