@@ -114,9 +114,10 @@ A^{(K)} \otimes B^{(K)} = (\mathbf{f}_A \circ \mathbf{f}_B, \mathbf{g}_A \circ \
 ## 📌 Citation
 
 - All versions: [10.5281/zenodo.25165169](https://doi.org/10.5281/zenodo.25165169) (resolves to the latest version).
+- Version 2.0.0: [10.5281/zenodo.25454598](https://doi.org/10.5281/zenodo.25454598)
 - Version 1.0.0: [10.5281/zenodo.25165170](https://doi.org/10.5281/zenodo.25165170) (outdated, please do not cite)
 
-Dawid Ewald, *qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory*, version 2.0.0 (2026). https://doi.org/10.5281/zenodo.25165169
+Dawid Ewald, *qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory*, version 2.0.0 (2026). https://doi.org/10.5281/zenodo.25454598
 
 ```bibtex
 @software{ewald_qofn_2026,
@@ -124,7 +125,7 @@ Dawid Ewald, *qOFN: Stepwise Ordered Fuzzy Numbers — Formal Theory*, version 2
   title   = {{qOFN: Stepwise Ordered Fuzzy Numbers --- Formal Theory}},
   year    = {2026},
   version = {2.0.0},
-  doi     = {10.5281/zenodo.25165169},
+  doi     = {10.5281/zenodo.25454598},
   url     = {https://github.com/wielebnyd/qOFN}
 }
 ```
